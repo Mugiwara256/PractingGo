@@ -1,0 +1,5 @@
+Ali Phone 1200 success
+Vali Mouse 200 failed
+Ali Keyboard 500 success
+Sami Phone 1200 success
+Ali Mouse 200 success

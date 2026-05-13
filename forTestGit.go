@@ -1,7 +1,7 @@
-package main
+// package main
 
-import "fmt"
+// import "fmt"
 
-func main(){
-	fmt.Println("Для теста Git, GitHub")
-}
+// func main(){
+// 	fmt.Println("Для теста Git, GitHub")
+// }
