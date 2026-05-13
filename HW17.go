@@ -154,87 +154,87 @@
 // 	}
 // }
 
-// Task2
-package main
+// // Task2
+// package main
 
-import (
-	"bufio"
-	"fmt"
-	"os"
-	"strconv"
-	"strings"
-)
+// import (
+// 	"bufio"
+// 	"fmt"
+// 	"os"
+// 	"strconv"
+// 	"strings"
+// )
 
-type Order struct{
-	User string
-	Product string
-	Price float64
-	Status string
-}
+// type Order struct{
+// 	User string
+// 	Product string
+// 	Price float64
+// 	Status string
+// }
 
-func main(){
-	file, err:=os.Open("WorkWithFiles/files/order.txt")
-	if err!=nil{
-		fmt.Println("Ошибка при открытии файла")
-		return
-	}
-	defer file.Close()
-	var orders []Order
-	scanner:=bufio.NewScanner(file)
-	for scanner.Scan(){
-		line:=scanner.Text()
-		parts:=strings.Fields(line)
-		if len(parts)<4{
-			continue
-		}
-		price, _:=strconv.ParseFloat(parts[2], 64)
-		orders = append(orders, Order{
-			User: parts[0],
-			Product: parts[1],
-			Price: price,
-			Status: parts[3],
-		})
-	}
-	successCnt:=0
-	failedCnt:=0
-	totalSuccess:=0.0
+// func main(){
+// 	file, err:=os.Open("WorkWithFiles/files/order.txt")
+// 	if err!=nil{
+// 		fmt.Println("Ошибка при открытии файла")
+// 		return
+// 	}
+// 	defer file.Close()
+// 	var orders []Order
+// 	scanner:=bufio.NewScanner(file)
+// 	for scanner.Scan(){
+// 		line:=scanner.Text()
+// 		parts:=strings.Fields(line)
+// 		if len(parts)<4{
+// 			continue
+// 		}
+// 		price, _:=strconv.ParseFloat(parts[2], 64)
+// 		orders = append(orders, Order{
+// 			User: parts[0],
+// 			Product: parts[1],
+// 			Price: price,
+// 			Status: parts[3],
+// 		})
+// 	}
+// 	successCnt:=0
+// 	failedCnt:=0
+// 	totalSuccess:=0.0
 
-	userOrders := make(map[string]int)
-	userSpending := make(map[string]float64)
-	productCount := make(map[string]int)
+// 	userOrders := make(map[string]int)
+// 	userSpending := make(map[string]float64)
+// 	productCount := make(map[string]int)
 
-	for _, value:=range orders{
-		if value.Status=="success"{
-			successCnt++
-			totalSuccess+=value.Price
-			userSpending[value.User]+=value.Price
-		}else{
-			failedCnt++
-		}
-		userOrders[value.User]++
-		productCount[value.Product]++
-	}
-	topUser := ""
-	maxOrders := 0
-	for user, count := range userOrders {
-		if count>maxOrders {
-			maxOrders=count
-			topUser=user
-		}
-	}
+// 	for _, value:=range orders{
+// 		if value.Status=="success"{
+// 			successCnt++
+// 			totalSuccess+=value.Price
+// 			userSpending[value.User]+=value.Price
+// 		}else{
+// 			failedCnt++
+// 		}
+// 		userOrders[value.User]++
+// 		productCount[value.Product]++
+// 	}
+// 	topUser := ""
+// 	maxOrders := 0
+// 	for user, count := range userOrders {
+// 		if count>maxOrders {
+// 			maxOrders=count
+// 			topUser=user
+// 		}
+// 	}
 
-	popularProduct := ""
-	maxProdSales := 0
-	for prod, count := range productCount {
-		if count > maxProdSales {
-			maxProdSales = count
-			popularProduct = prod
-		}
-	}
+// 	popularProduct := ""
+// 	maxProdSales := 0
+// 	for prod, count := range productCount {
+// 		if count > maxProdSales {
+// 			maxProdSales = count
+// 			popularProduct = prod
+// 		}
+// 	}
 
-	fmt.Printf("Успешных: %d, Неуспешных: %d\n", successCnt, failedCnt)
-	fmt.Printf("Общая сумма успешных: %.2f\n", totalSuccess)
-	fmt.Printf("Самый активный покупатель: %s:%d заказов\n", topUser, maxOrders)
-	fmt.Printf("Самый популярный товар: %s\n", popularProduct)
+// 	fmt.Printf("Успешных: %d, Неуспешных: %d\n", successCnt, failedCnt)
+// 	fmt.Printf("Общая сумма успешных: %.2f\n", totalSuccess)
+// 	fmt.Printf("Самый активный покупатель: %s:%d заказов\n", topUser, maxOrders)
+// 	fmt.Printf("Самый популярный товар: %s\n", popularProduct)
 
-}
+// }
